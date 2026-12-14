@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAF · Manerba Archivio Futuro</title>
+<meta name="claude:search" content="Sito di presentazione delle proposte di identità visiva per MAF, Manerba Archivio Futuro. Ogni proposta si apre su uno schermo bianco dove il logo viene dipinto con un’animazione; una freccia porta alla spiegazione dettagliata, l’altra alla proposta successiva. Stile caldo e cartaceo con arancio, azzurro e verde.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FBF8F1;--card:#fff;--ink:#2E2622;--mute:#5F574C;--line:#D9D1C1;--acc:#FC4C02;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1E1915;--card:#2A231E;--ink:#F1EBDF;--mute:#B9AE9E;--line:#4A4038;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#1E1915;--card:#2A231E;--ink:#F1EBDF;--mute:#B9AE9E;--line:#4A4038;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;background:#fff;overflow:hidden}
+body{font:16px/1.55 Archivo,system-ui,sans-serif;color:var(--ink);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#h{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#h::-webkit-scrollbar,.p::-webkit-scrollbar{display:none}
+.p{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:none}
+.stage{height:100%;background:#fff;color:#2E2622;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:0 24px}
+.stage svg{width:min(62vh,86vw);height:min(62vh,86vw)}
+.cap{text-align:center;min-height:130px}
+.cap .n{min-height:1.5em}.cap h2{min-height:.95em}.cap em{display:block;min-height:1.3em}
+.tw::after{content:"";display:inline-block;width:.07em;height:.85em;background:currentColor;margin-left:3px;vertical-align:-.06em;animation:bl .8s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.cap .n{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:#7a7064}
+.cap h2{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(28px,5vw,46px);line-height:.95;margin:6px 0}
+.cap em{font:italic 500 clamp(17px,2.2vw,24px)/1.2 'Bodoni Moda',serif}
+/* animazioni pittoriche */
+.dr{stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:dr var(--t) cubic-bezier(.55,0,.3,1) var(--d) forwards}
+@keyframes dr{1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.dab{opacity:0;transform-box:fill-box;transform-origin:center;animation:dab .7s cubic-bezier(.2,1.4,.4,1) var(--d) forwards}
+@keyframes dab{from{opacity:0;transform:scale(.2) rotate(-12deg)}to{opacity:1;transform:none}}
+.fade{opacity:0;animation:fd 1s ease var(--d) forwards}@keyframes fd{to{opacity:1}}
+.still .dr{animation:none;stroke-dashoffset:0;opacity:1}.still .dab,.still .fade{animation:none;opacity:1}
+/* frecce */
+.ar{position:fixed;z-index:5;width:56px;height:56px;border:0;border-radius:50%;background:transparent;color:#2E2622;display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .9s,color .3s}
+.ar svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+body.rdy .ar{opacity:.38;pointer-events:auto}body.rdy .ar:hover{opacity:.9}body.rdy .ar.off{opacity:0;pointer-events:none}
+body.det .ar{color:var(--ink)}
+#next{right:max(10px,env(safe-area-inset-right,0px));top:50%;margin-top:-28px}
+#prev{left:max(10px,env(safe-area-inset-left,0px));top:50%;margin-top:-28px}
+#dn{left:50%;margin-left:-28px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#dn svg{transition:transform .4s}body.det #dn svg{transform:rotate(180deg)}
+#cnt{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:20px;z-index:5;font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.06em;color:#7a7064;opacity:0;transition:opacity 1s}
+body.rdy #cnt{opacity:1}
+/* dettaglio */
+.detail{min-height:100%;background:var(--bg);padding:64px 24px 110px}
+.w{max-width:1040px;margin:0 auto}
+.detail .tag{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.detail h3{font-stretch:62%;font-weight:800;text-transform:uppercase;font-size:clamp(40px,6vw,76px);line-height:.92;margin:10px 0 14px}
+.pay{font:italic 500 clamp(22px,3vw,32px)/1.2 'Bodoni Moda',serif;margin:0 0 30px}
+.g{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:720px){.g{grid-template-columns:1fr;gap:24px}}
+.tile{border:1px solid var(--line);background:#FBF8F1}.tile svg{width:100%;height:auto;display:block}
+.why{font-size:18px;margin:0 0 16px;max-width:660px}.eq{font-size:15px;color:var(--mute);margin:0 0 28px;max-width:660px}
+dl{margin:0;display:grid;gap:14px;max-width:660px}dt{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--acc)}dd{margin:2px 0 0;font-size:15px}
+.pal{display:flex;height:84px;margin-top:30px;max-width:660px;border:1px solid var(--line)}
+.pal i{flex:1;display:flex;align-items:flex-end;padding:6px}.pal span{font:10px 'IBM Plex Mono',monospace;background:#fff;color:#1B1714;padding:1px 4px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-delay:0s!important;transition:none!important}}
+</style></head><body>
+<div id="cnt"></div>
+<main id="h"></main>
+<button class="ar" id="prev" aria-label="Proposta precedente"><svg viewBox="0 0 34 34"><path d="M21 5 9 17l12 12"/></svg></button>
+<button class="ar" id="next" aria-label="Proposta successiva"><svg viewBox="0 0 34 34"><path d="M13 5l12 12-12 12"/></svg></button>
+<button class="ar" id="dn" aria-label="Spiegazione dettagliata"><svg viewBox="0 0 34 34"><path d="M5 12l12 12 12-12"/></svg></button>
+<script>
+const I="#2E2622",O="#FC4C02",B="#2F9FC4",G="#6E9A7C",K="#1B1714";
+let uid=0;
+const FIL='<defs><filter id="rough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G"/></filter></defs>';
+// tratto dipinto
+const D=(d,c,w,s,t)=>`<path d="${d}" pathLength="1" class="dr" style="--d:${s}s;--t:${t}s" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"/>`;
+const P=(pts,c,w,s,t)=>D('M'+pts.join(' L'),c,w,s,t);
+// riempimento rivelato da una pennellata a zig-zag
+const R=(inner,x,y,w,h,s,t)=>{const id='m'+(++uid),n=Math.max(3,Math.round(h/26)),st=h/n;let d=`M${x-6},${y+st/2}`;
+ for(let i=0;i<n;i++){const yy=y+st/2+i*st;d+=` L${i%2?x-6:x+w+6},${yy}`;if(i<n-1)d+=` L${i%2?x-6:x+w+6},${yy+st}`}
+ return `<mask id="${id}" maskUnits="userSpaceOnUse" x="${x-12}" y="${y-12}" width="${w+24}" height="${h+24}"><path d="${d}" pathLength="1" class="dr" style="--d:${s}s;--t:${t}s" fill="none" stroke="#fff" stroke-width="${st*1.7}" stroke-linecap="round" filter="url(#rough)"/></mask><g mask="url(#${id})">${inner}</g>`};
+const F=(x,s)=>`<g class="fade" style="--d:${s}s">${x}</g>`;
+const dab=(x,s)=>`<g class="dab" style="--d:${s}s" filter="url(#rough)">${x}</g>`;
+const T=(x,y,t,c,sz,w=900)=>`<text x="${x}" y="${y}" fill="${c}" style="font-family:Archivo;font-stretch:62%;font-weight:${w};font-size:${sz}px">${t}</text>`;
+const M5="M46 0V688H259L315 379Q318 363 322 338.5Q326 314 330 288Q334 262 337 241H346Q348 257 352 280.5Q356 304 360 330Q364 356 367 378L422 688H631V0H486V301Q486 336 487 368Q488 400 489.5 424.5Q491 449 491 462H484Q482 451 479 435.5Q476 420 473.5 404Q471 388 468 376L397 0H279L208 376Q207 386 204 401Q201 416 198 433Q195 450 193 467H185Q187 443 188 415.5Q189 388 189.5 358Q190 328 190 301V0Z";
+const shed=(x,c)=>`<path d="M${x+16},272 Q${x},272 ${x},256 V120 C${x+47.3},120 ${x+86},177.76 ${x+86},272 Z" fill="${c}" stroke="#FBF8F1" stroke-width="8" stroke-linejoin="round"/>`;
+const mod=[[49,49],[297,49],[49,111],[111,111],[235,111],[297,111],[49,173],[173,173,1],[297,173],[49,235],[297,235],[49,297],[297,297]];
+const S=[
+{t:"Le M una sopra l’altra",tag:"Atlante rivisto 01",pay:"Il futuro ha una storia.",
+ why:"Il marchio del 1969 è già fatto di M sovrapposte: tenerle è partire da un documento vero. Fissarne il numero a quattro rende il segno stabile e lascia al colore il racconto del tempo.",
+ eq:"Equilibrata: le diagonali della M del 1969 restano spezzate, vertici e attacchi sono tondi.",
+ rc:[["Resta","Angolo del 1969 · M piene · spostamento in diagonale"],["Cambia","Da sette a quattro M · colori distanti · a un colore diventa una fascia a gradini"],["Rischio","Resta una forma a zigzag: le curve stanno nei vertici, non nelle diagonali, o la M diventa un’onda."]],
+ pal:[I,B,G,O],dur:4.6,
+ svg:()=>[[[57,264.5],I],[[75,243.5],B],[[93,222.5],G],[[111,201.5],O]].map(([p,c],i)=>{const x=p[0],y=p[1];return P([[x,y],[x+58,y-58],[x+116,y-19.7],[x+174,y-58],[x+232,y]].map(a=>a.join(',')),c,32,.5+i*.95,1.1)}).join('')},
+{t:"Il tetto della fabbrica",tag:"Atlante rivisto 02",pay:"La memoria al lavoro.",
+ why:"Lo shed è l’unico elemento reale che ha già una curva. Ammorbidirlo toglie il peso industriale senza perdere il luogo dove l’archivio nasce e sta.",
+ eq:"Equilibrata: il lato dritto della campata contro la curva del tetto.",
+ rc:[["Resta","Tre campate · curva a shed · linea di terra"],["Cambia","Angoli arrotondati · base leggera · campata recente nel colore del periodo"],["Rischio","Il profilo va verificato dal vero a Gazzuolo: la curva deve essere quella del tetto, non una vela."]],
+ pal:[K,O,"#E8DFCD"],dur:4.2,
+ svg:()=>R(shed(64,K),60,116,92,160,.4,1.1)+R(shed(158,K),154,116,92,160,1.3,1.1)+R(shed(252,O),248,116,92,160,2.2,1.1)+D("M61,287 H345",K,6,3.3,.9)},
+{t:"MAF a gradini",tag:"Atlante rivisto 03",pay:"Un archivio vivo, dal 1969.",
+ why:"È la proposta più leggibile e la più vicina al logo dell’8 dicembre. Raccordare i gradini porta la curva senza togliere nulla alla lettura di MAF.",
+ eq:"Equilibrata: lettere dritte, gradini spezzati ma raccordati, cerchio.",
+ rc:[["Resta","Cerchio · MAF diritto · un solo spessore"],["Cambia","Gradini raccordati · F nel colore del periodo · versione piccola senza linea"],["Rischio","Resta vicina a tanti marchi tondi: le lettere vanno disegnate su misura, non prese dal carattere."]],
+ pal:[K,O,B,G],dur:5,
+ svg:()=>D("M200,32 A168,168 0 1 1 199.9,32",K,14,.3,1.8)+R(T(75.3,256.4,"M",K,119),70,160,100,110,2.1,.6)+R(T(184.4,230.4,"A",K,119),180,134,86,110,2.5,.6)+R(T(272.7,204.4,"F",O,119),268,108,70,110,2.9,.6)+D("M80,271.4 H160.4 Q169.4,271.4 169.4,262.4 V254.4 Q169.4,245.4 178.4,245.4 H253.5 Q262.5,245.4 262.5,236.4 V228.4 Q262.5,219.4 271.5,219.4 H320",K,12,3.3,1.3)},
+{t:"Gli anelli di crescita",tag:"Atlante rivisto 04",pay:"Un archivio vivo, dal 1969.",
+ why:"Il concetto è il più caldo dell’atlante, ma il bersaglio lo tradiva. L’anello aperto a destra dice crescita e futuro in un gesto solo.",
+ eq:"Con riserva. Tutta curva: a bilanciarla restano solo le lettere dritte di MAF nel nucleo.",
+ rc:[["Resta","Nucleo con MAF · spostamento a destra · un anello per periodo"],["Cambia","Anelli aperti · spostamento più deciso · tre anelli al massimo"],["Rischio","Le aperture devono essere allineate e misurate, o il segno sembra rotto invece che aperto."]],
+ pal:[I,B,G,O],dur:7.5,
+ svg:()=>R(`<circle cx="170" cy="200" r="80" fill="${I}"/>`+T(170,222,"MAF","#fff",56).replace('<text','<text text-anchor="middle"'),88,118,164,164,.45,1.5)+D("M277.1,148.4 A110,110 0 1 0 277.1,251.6",B,12,2.1,1.65)+D("M313.6,134.3 A140,140 0 1 0 313.6,265.7",G,12,3.6,1.95)+D("M350.1,120.2 A170,170 0 1 0 350.1,279.8",O,12,5.25,2.25)},
+{t:"La M lunga",tag:"Atlante rivisto 05",pay:"Il futuro ha una storia.",
+ why:"Nasce dalle lettere dei camion e delle insegne degli anni ’70, un materiale vero. Ridotta alla M sola, con la gamba che fa da dorso e piega in curva nella linea del periodo, esce sia dal registro museale sia da quello dell’insegna.",
+ eq:"Equilibrata: la M è spezzata e dritta; la gamba piega in una curva ampia che diventa la linea del periodo.",
+ rc:[["Resta","La M delle insegne · la gamba lunga · un elemento di periodo"],["Cambia","M grande e sola · la gamba diventa linea del periodo · nome piccolo e leggero"],["Rischio","La linea del periodo deve leggersi come prolungamento della M, non come una sottolineatura."]],
+ pal:[K,O,"#D8C7A7"],dur:4.6,
+ svg:()=>R(`<path d="${M5}" fill="${K}" transform="translate(62.5 168) scale(.1628 -.1628)"/>`,60,56,170,114,.3,1.3)+D("M81.7,56 V288 Q81.7,322 115.7,322 H222",K,23.4,1.5,1.2)+D("M232,322 H336",O,23.4,2.7,.7)+F(["Manerba","Archivio","Futuro"].map((s,i)=>T(115.4,218+i*30,s,K,26,600)).join(''),3.4)},
+{t:"La traccia della mano",tag:"Nuova direzione C",pay:"La memoria al lavoro.",
+ why:"L’azienda è all’80% femminile. Un segno scritto a mano, come una firma, mette in figura chi ha fatto e fa l’archivio: le curve vengono da lì, non da uno stile.",
+ eq:"Con riserva. Tutta curva: va bilanciata con le parti dritte del sistema, il cartellino e il nome in Archivo stretto.",
+ rc:[["Rischio","Se la mano diventa svolazzo si perde il senso: la linea deve restare una firma sobria, di spessore costante."],["Da verificare","Quali fotografie d’archivio di persone al lavoro usare come base per le figure disegnate a mano."]],
+ pal:[K,O,"#F2E6D6",B],dur:4.4,
+ svg:()=>D("M36,250 C46,170 70,110 96,110 C128,110 126,200 132,250 C140,180 160,110 196,110 C230,110 232,200 238,250 C246,214 270,196 312,200 C336,202 352,190 364,172",K,14,.4,3)+dab(`<circle cx="364" cy="172" r="13" fill="${O}"/>`,3.5)},
+{t:"Il modulo e la misura",tag:"Nuova direzione D",pay:"La memoria al lavoro.",
+ why:"Manerba progetta uffici fatti di moduli che si montano e si ricompongono. Una M composta da moduli uguali dice proprio questo: la storia dell’azienda è un sistema che si costruisce pezzo per pezzo, e ogni periodo colora il suo.",
+ eq:"Equilibrata: la griglia e la M sono spezzate, ogni modulo ha gli angoli tondi.",
+ rc:[["Rischio","Una M fatta di quadrati può ricordare un’icona digitale: gli angoli arrotondati e le proporzioni dei piani la tengono nel mondo dei mobili."],["Da verificare","Quale modulo reale prendere come misura: il piano di un tavolo o un elemento di parete?"]],
+ pal:[K,"#00983A","#D8C7A7",O],dur:4.4,
+ svg:()=>mod.map(([x,y,a],i)=>dab(`<rect x="${x}" y="${y}" width="54" height="54" rx="12" fill="${a?O:K}"/>`,.3+(a?3:i*.22))).join('')},
+{t:"L’apertura",tag:"Nuova direzione F",pay:"Un archivio vivo, dal 1969.",
+ why:"Un cerchio lasciato aperto dice in una forma sola che l’archivio non è chiuso, e riprende il cerchio del marchio del 1969.",
+ eq:"Equilibrata: il cerchio contro le M spezzate del 1969.",
+ rc:[["Rischio","È la più vicina al marchio storico: rischia di sembrare un restauro del 1969 invece di un archivio che va avanti."],["Da verificare","Si può fondere con il cerchio del logo dell’8 dicembre? Se si sceglie la strada (a), questa diventa il disegno del nucleo."]],
+ pal:[K,"#00A9DE",O],dur:4.6,
+ svg:()=>D("M251.3,59 A150,150 0 1 0 341,148.7",K,16,.3,2)+P(["103,236.2","148.2,191","193.5,220.6","238.7,191","284,236.2"],"#0096D1",26,2.1,.9)+P(["119,218.2","164.2,173","209.5,202.6","254.7,173","300,218.2"],K,26,2.9,.9)+dab(`<circle cx="306.1" cy="93.9" r="11" fill="${O}"/>`,3.9)}
+];
+const pad=n=>String(n).padStart(2,'0');
+const sv=(s,still)=>`<svg viewBox="0 0 400 400" class="${still?'still':''}" role="img" aria-label="Segno: ${s.t}">${FIL}${s.svg()}</svg>`;
+const h=document.getElementById('h');
+h.innerHTML=S.map((s,i)=>`<section class="p" id="p${i}"><div class="stage"><div class="lg"></div><div class="cap"><div class="n"></div><h2></h2><em></em></div></div>
+<div class="detail"><div class="w"><div class="tag">${pad(i+1)} / ${pad(S.length)} · ${s.tag}</div><h3>${s.t}</h3><p class="pay">${s.pay}</p>
+<div class="g"><div class="tile">${sv(s,1)}</div><div><p class="why"><b>Perché.</b> ${s.why}</p><p class="eq"><b>Equilibrio tra spezzato e curvo.</b> ${s.eq}</p>
+<dl>${s.rc.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('')}</dl>
+<div class="pal">${s.pal.map(c=>`<i style="background:${c}"><span>${c}</span></i>`).join('')}</div></div></div></div></div></section>`).join('');
+const slides=[...h.children],cnt=document.getElementById('cnt'),$=id=>document.getElementById(id);
+let cur=-1,tm,run=0;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+async function type(el,txt,ms,id){el.textContent='';el.classList.add('tw');for(const ch of txt){if(id!==run){el.classList.remove('tw');return}el.textContent+=ch;await wait(ch===' '?ms+120:ms)}el.classList.remove('tw')}
+function play(i){
+ clearTimeout(tm);document.body.classList.remove('rdy');
+ slides.forEach((p,k)=>{const lg=p.querySelector('.lg');if(k!==i){lg.innerHTML='';p.querySelectorAll('.cap>*').forEach(e=>e.textContent='')}});
+ const p=slides[i];p.scrollTop=0;document.body.classList.remove('det');
+ const lg=p.querySelector('.lg');lg.innerHTML=sv(S[i],0);
+ const id=++run,cap=p.querySelector('.cap'),[n,h2,em]=cap.children;
+ p.dataset.t=0;p.querySelector('h3').textContent='';p.querySelector('.detail .pay').textContent='';
+ (async()=>{await wait((S[i].dur-.4)*1000);if(id!==run)return;
+  await type(n,pad(i+1)+' · '+S[i].tag,85,id);await wait(500);
+  await type(h2,S[i].t,170,id);await wait(600);
+  await type(em,S[i].pay,130,id);await wait(900);
+  if(id===run)document.body.classList.add('rdy')})();
+ cnt.textContent=pad(i+1)+' / '+pad(S.length);
+ $('prev').classList.toggle('off',i===0);$('next').classList.toggle('off',i===S.length-1);
+}
+function go(i){h.scrollTo({left:i*h.clientWidth,behavior:'smooth'})}
+function here(){return Math.round(h.scrollLeft/h.clientWidth)}
+let st;h.addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(()=>{const i=here();if(i!==cur){cur=i;play(i)}},140)});
+slides.forEach((p,k)=>p.addEventListener('scroll',()=>{document.body.classList.toggle('det',p.scrollTop>p.clientHeight*.5);
+ if(p.dataset.t!=='1'&&p.scrollTop>p.clientHeight*.3){p.dataset.t='1';const id=run;
+  type(p.querySelector('h3'),S[k].t,130,id).then(()=>type(p.querySelector('.detail .pay'),S[k].pay,100,id))}}));
+$('next').onclick=()=>go(Math.min(cur+1,S.length-1));
+$('prev').onclick=()=>go(Math.max(cur-1,0));
+$('dn').onclick=()=>{const p=slides[cur];p.scrollTo({top:p.scrollTop>10?0:p.clientHeight,behavior:'smooth'})};
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')$('next').click();else if(e.key==='ArrowLeft')$('prev').click();else if(e.key==='ArrowDown'&&slides[cur].scrollTop<10){e.preventDefault();$('dn').click()}else if(e.key==='ArrowUp'&&slides[cur].scrollTop>10){e.preventDefault();$('dn').click()}});
+// apertura: schermo bianco, poi la prima animazione
+setTimeout(()=>{cur=0;play(0)},900);
+</script></body></html>
